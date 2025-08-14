@@ -6,8 +6,7 @@ mkfile_dir := $(dir $(mkfile_path))
 all: $(mkfile_dir)/dist
 
 $(mkfile_dir)/source:
-	git clone -b release https://github.com/rose-compiler/rose $(mkfile_dir)/source
-	cd $(mkfile_dir)/source && git checkout dab37577feb8eb129c8fc15f6972222c03171c9f
+	git clone -b v0.11.145.228 --depth 1 https://github.com/rose-compiler/rose $(mkfile_dir)/source
 	cd $(mkfile_dir)/source && ./build
 
 $(mkfile_dir)/build/rose: $(mkfile_dir)/source $(mkfile_dir)/build/boost
@@ -16,12 +15,12 @@ $(mkfile_dir)/build/rose: $(mkfile_dir)/source $(mkfile_dir)/build/boost
 		--enable-languages=c,c++ --with-boost=$(mkfile_dir)/build/boost --without-java --enable-edg_version=5.0
 
 $(mkfile_dir)/dist: $(mkfile_dir)/build/rose
-	cd $(mkfile_dir)/build/rose && $(MAKE) && $(MAKE) install
+	cd $(mkfile_dir)/build/rose && $(MAKE) core && $(MAKE) install-core
 
 $(mkfile_dir)/boost:
-	wget http://sourceforge.net/projects/boost/files/boost/1.58.0/boost_1_58_0.tar.bz2 -O $(mkfile_dir)/boost.tar.bz2
+	wget http://sourceforge.net/projects/boost/files/boost/1.88.0/boost_1_88_0.tar.bz2 -O $(mkfile_dir)/boost.tar.bz2
 	cd $(mkfile_dir) && tar -xjf boost.tar.bz2
-	cd $(mkfile_dir) && mv boost_1_58_0 boost && rm boost.tar.bz2
+	cd $(mkfile_dir) && mv boost_1_88_0 boost && rm boost.tar.bz2
 
 $(mkfile_dir)/build/boost: $(mkfile_dir)/boost
 	cd $(mkfile_dir)/boost && ./bootstrap.sh --prefix=$(mkfile_dir)/build/boost

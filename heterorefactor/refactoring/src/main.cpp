@@ -27,7 +27,7 @@
 #include <libgen.h>
 #include <unistd.h>
 
-#include <CommandLine.h>
+#include <Rose/CommandLine.h>
 #include <Sawyer/CommandLine.h>
 static const char* purpose =
     "This tool performs refactoring for heterogeneous computing with FPGA.";
