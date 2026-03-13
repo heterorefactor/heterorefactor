@@ -14,13 +14,13 @@ back in the following steps.
 
 #### System packages
 
-We assume Ubuntu 16.04.5 LTS is installed. All prerequisites in the root
+We assume Ubuntu 24.04 LTS is installed. All prerequisites in the root
 README.md file should be installed:
 
 ```bash
 sudo apt-get install gawk git wget tar bzip2 gcc automake autoconf \
     libhpdf-dev libc6-dev autotools-dev bison flex libtool libbz2-dev \
-    libpython2.7-dev ghostscript libhpdf-dev libmpfrc++-dev
+    libpython3-dev ghostscript libhpdf-dev libmpfrc++-dev
 ```
 
 Additionally, if you want to reproduce the synthesis and implementation results,
