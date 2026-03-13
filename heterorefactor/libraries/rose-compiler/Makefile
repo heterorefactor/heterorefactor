@@ -6,13 +6,13 @@ mkfile_dir := $(dir $(mkfile_path))
 all: $(mkfile_dir)/dist
 
 $(mkfile_dir)/source:
-	git clone -b v0.11.145.228 --depth 1 https://github.com/rose-compiler/rose $(mkfile_dir)/source
+	git clone -b v0.11.145.381 --depth 1 https://github.com/rose-compiler/rose $(mkfile_dir)/source
 	cd $(mkfile_dir)/source && ./build
 
 $(mkfile_dir)/build/rose: $(mkfile_dir)/source $(mkfile_dir)/build/boost
 	mkdir -p $(mkfile_dir)/build/rose
 	cd $(mkfile_dir)/build/rose && $(mkfile_dir)/source/configure --enable-static --prefix=$(mkfile_dir)/dist \
-		--enable-languages=c,c++ --with-boost=$(mkfile_dir)/build/boost --without-java --enable-edg_version=5.0
+		--enable-languages=c,c++ --with-boost=$(mkfile_dir)/build/boost --without-java --enable-edg_version=6.5
 
 $(mkfile_dir)/dist: $(mkfile_dir)/build/rose
 	cd $(mkfile_dir)/build/rose && $(MAKE) core && $(MAKE) install-core
